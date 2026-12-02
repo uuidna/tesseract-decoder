@@ -1,0 +1,12 @@
+{
+  "name": "@uuidna/tesseract-decoder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "tesseract-decoder adapter for https://qpu.uuidna.com/api/mcp",
+  "scripts": {
+    "test": "node --test tests/adapter.test.ts",
+    "test:native": "make test",
+    "test:all": "npm run test:native && npm test"
+  }
+}
