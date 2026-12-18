@@ -1,5 +1,4 @@
 #include "qpu_adapter.hpp"
-
 #include <cassert>
 #include <iostream>
 
@@ -13,10 +12,14 @@ int main() {
   assert(probe.http_status == 200);
   assert(probe.data_json.find("\"sweep\":[") != std::string::npos);
 
+  auto pf = qpu_adapter::call_qpu_tool("quantum-error-correction", "{\"code\":\"phase_flip\",\"channel\":\"phase_flip\",\"sweep\":[0.02,0.08]}");
+  assert(pf.http_status == 200);
+  assert(pf.data_json.find("\"code\":\"phase_flip\"") != std::string::npos);
+
   auto steane = qpu_adapter::call_qpu_tool("algorithm", "{\"name\":\"steane\"}");
   assert(steane.http_status == 200);
   assert(steane.data_json.find("\"corrected\":14") != std::string::npos);
 
-  std::cout << "tesseract-decoder C++ adapter live checks passed against qpu.uuidna.com\n";
+  std::cout << "tesseract-decoder C++ adapter full checks passed (" << qpu_adapter::kAdapterVersion << ")\n";
   return 0;
 }

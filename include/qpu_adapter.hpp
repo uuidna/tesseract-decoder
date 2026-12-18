@@ -4,6 +4,9 @@
 
 namespace qpu_adapter {
 
+inline constexpr const char* kAdapterVersion = "1.1.1";
+inline constexpr const char* kQpuVersion = "1.1.1";
+
 struct McpReply {
   long http_status;
   std::string raw_body;

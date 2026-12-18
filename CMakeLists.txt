@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(tesseract_decoder_qpu LANGUAGES CXX)
+project(tesseract_decoder_qpu VERSION 1.1.1 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(CURL REQUIRED)

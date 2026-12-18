@@ -60,7 +60,7 @@ McpReply call_qpu_tool(
   struct curl_slist* headers = nullptr;
   headers = curl_slist_append(headers, "Content-Type: application/json");
   headers = curl_slist_append(headers, "Accept: application/json, text/event-stream");
-  headers = curl_slist_append(headers, "User-Agent: uuidna-qpu-adapter/1.0");
+  headers = curl_slist_append(headers, "User-Agent: uuidna-qpu-adapter/1.1.1");
 
   curl_easy_setopt(curl, CURLOPT_URL, target.c_str());
   curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headers);
