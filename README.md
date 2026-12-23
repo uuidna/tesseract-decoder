@@ -4,13 +4,11 @@ Search-based decoder for quantum error correction (QEC) written in C++ and Pytho
 
 - **Upstream model**: <https://github.com/quantumlib/tesseract-decoder>
 - **Primary language**: C++
-- **QPU endpoint**: <https://qpu.uuidna.com/api/mcp>
-- **QPU tools**: `quantum-error-correction`, `algorithm`
-- **QPU register address**: `13978646-7587-33ba-9ad4-b136d0732d61`
+- **Computed by**: the upstream `stim` and `tesseract-decoder` packages, locally (`quantum_error_correction`: bit_flip, phase_flip); no network call
 
 ## Test
 
 ```bash
-npm run test:native   # make test
+npm run test:native   # PYTHONPATH=src ${PYTHON:-python3} -m unittest discover -s tests -v (Python ≥ 3.10 with stim and tesseract-decoder installed)
 npm test              # node --test tests/adapter.test.ts
 ```

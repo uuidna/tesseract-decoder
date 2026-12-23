@@ -1,25 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assertProofReceipt, callQpuTool, callQpuToolExpectError, getQuantumlibEntry, listQpuTools, REPOSITORY, runModelProbe } from "../src/index.ts";
+import { existsSync } from "node:fs";
+import { quantumErrorCorrection, quantumlibMetadata, REPOSITORY } from "../src/index.ts";
 
-test(`${REPOSITORY} TypeScript adapter connects cleanly and tests all mapped tools`, async () => {
-  const { tools } = await listQpuTools();
-  assert.ok(tools.some((t) => t.name === "quantum-error-correction") && tools.some((t) => t.name === "algorithm"));
-  const meta = await getQuantumlibEntry();
-  assert.equal(meta.structuredContent.repositories[0].sealed, true);
-  assertProofReceipt(meta);
+const exact = (p: number) => 3 * p ** 2 - 2 * p ** 3;
 
-  const probe = await runModelProbe();
-  assertProofReceipt(probe);
-  assert.equal((probe.structuredContent.sweep as unknown[]).length, 2);
-
-  const phaseFlip = await callQpuTool("quantum-error-correction", { code: "phase_flip", channel: "phase_flip", sweep: [0.02, 0.08] });
-  assertProofReceipt(phaseFlip);
-  assert.equal(phaseFlip.structuredContent.code, "phase_flip");
-
-  const steane = await callQpuTool("algorithm", { name: "steane" });
-  assertProofReceipt(steane);
-  assert.equal(steane.structuredContent.corrected, 14);
-
-  await callQpuToolExpectError("quantum-error-correction", { code: "invalid_code", p: 0.1 });
+test(`${REPOSITORY} TypeScript adapter computes locally through upstream tesseract-decoder`, () => {
+  assert.equal(quantumlibMetadata().package, "tesseract-decoder");
+  for (const code of ["bit_flip", "phase_flip"] as const) {
+    const r = quantumErrorCorrection(code, [0.05, 0.1], 100_000, 7);
+    assert.equal(r.code, code);
+    assert.equal(r.sweep.length, 2);
+    for (const row of r.sweep) {
+      const e = exact(row.physicalError);
+      assert.ok(Math.abs(row.logicalError - e) < 5 * Math.sqrt((e * (1 - e)) / row.shots), JSON.stringify(row));
+    }
+  }
+  assert.throws(() => quantumErrorCorrection("invalid_code" as "bit_flip", [0.1]), /unknown code/);
+  assert.equal(existsSync(new URL("../src/mcp-client.ts", import.meta.url)), false);
 });

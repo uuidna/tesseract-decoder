@@ -1,0 +1,10 @@
+[project]
+name = "tesseract-decoder-qpu"
+version = "1.1.1"
+description = "Search-based decoder for quantum error correction (QEC) written in C++ and Python. \u2014 local adapter over upstream tesseract-decoder"
+requires-python = ">=3.10"
+dependencies = ["numpy", "stim>=1.16", "tesseract-decoder"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
