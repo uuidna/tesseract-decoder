@@ -3,24 +3,15 @@
   "version": "1.1.1",
   "private": true,
   "type": "module",
-  "description": "tesseract-decoder adapter for https://qpu.uuidna.com/api/mcp",
+  "description": "tesseract-decoder adapter computing locally with upstream tesseract-decoder (https://github.com/quantumlib/tesseract-decoder)",
   "license": "CC-BY-NC-ND-4.0",
   "author": "Tsvetan Rouschev (https://orcid.org/0009-0000-7312-9778)",
   "exports": {
     ".": "./src/index.ts"
   },
-  "qpu": {
-    "version": "1.1.1",
-    "endpoint": "https://qpu.uuidna.com/api/mcp",
-    "repository": "tesseract-decoder",
-    "tools": [
-      "quantum-error-correction",
-      "algorithm"
-    ]
-  },
   "scripts": {
     "test": "node --test tests/adapter.test.ts",
-    "test:native": "make test",
+    "test:native": "PYTHONPATH=src ${PYTHON:-python3} -m unittest discover -s tests -v",
     "test:all": "npm run test:native && npm test"
   }
 }
