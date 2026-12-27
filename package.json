@@ -21,6 +21,7 @@
   "scripts": {
     "test": "node --test tests/adapter.test.ts",
     "test:native": "make test",
-    "test:all": "npm run test:native && npm test"
+    "test:all": "npm run test:native && npm test",
+    "test:capacity": "node --test qpu-capacity.test.mjs"
   }
 }
